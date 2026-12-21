@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <title>Digital Skills</title>
-<meta name="theme-color" content="#0B1F33">
+<meta name="theme-color" content="#4B2358">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Computer Skills">
 <style>
   :root{
-    --ink:#0B1F33; --ink-2:#1B3A57; --paper:#FFFFFF; --paper-2:#F2F5F8;
-    --line:#D8E0E8; --muted:#4A5B6D;
-    --blue:#0F5C8C; --blue-bg:#E7F1F8;
-    --gold:#8A6A1F; --gold-bg:#FBF3DC;
+    --ink:#2A1B2E; --ink-2:#4A3350; --paper:#FFFBF6; --paper-2:#F7F0EA;
+    --line:#EADFE2; --muted:#6B5A66;
+    --accent:#7B3F9D; --accent-2:#C2578A;
+    --blue:#7B3F9D; --blue-bg:#F3E9F9;
+    --gold:#B87A22; --gold-bg:#FBF0DC;
     --red:#A32A18; --red-bg:#FDEBE7;
-    --green:#146B3A; --green-bg:#E7F6EC;
+    --green:#17694A; --green-bg:#E7F6EE;
     --scale:1;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -30,9 +31,16 @@
   button{font-family:inherit;font-size:1rem;cursor:pointer;border:none;background:none;color:inherit}
 
   header{
-    position:sticky;top:0;z-index:30;background:var(--paper);
-    border-bottom:2px solid var(--line);padding:.7rem .9rem;display:flex;align-items:center;gap:.6rem;
+    position:sticky;top:0;z-index:30;
+    background:linear-gradient(120deg,#4B2358 0%,#7B3F9D 55%,#C2578A 100%);
+    color:#fff;border-bottom:none;padding:.8rem .9rem;display:flex;align-items:center;gap:.6rem;
+    box-shadow:0 6px 18px rgba(75,35,88,.22);
   }
+  header .brand span{color:#EBCFE0}
+  header .sizer button{
+    background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.34);color:#fff;
+  }
+  header .sizer button:active{background:rgba(255,255,255,.3)}
   .brand{font-size:1.05rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
   .brand span{display:block;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
   .sizer{margin-left:auto;display:flex;gap:.4rem}
@@ -50,10 +58,15 @@
   }
   input[type=search]:focus,select:focus{border-color:var(--blue);background:var(--paper)}
 
-  .row{width:100%;text-align:left;display:block;background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:1rem;margin-bottom:.7rem}
+  .row{
+    width:100%;text-align:left;display:block;background:var(--paper);
+    border:2px solid var(--line);border-left:7px solid var(--g,var(--accent));
+    border-radius:1.15rem;padding:1rem 1rem 1rem 1.05rem;margin-bottom:.7rem;
+    box-shadow:0 3px 10px rgba(42,27,46,.05);
+  }
   .row:active{background:var(--paper-2)}
   .row .n{font-size:1.15rem;font-weight:800;display:block;line-height:1.25}
-  .row .g{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);display:block;margin-top:.3rem}
+  .row .g{font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:.3rem}
   .row .t{font-size:.95rem;color:var(--ink-2);display:block;margin-top:.45rem;line-height:1.45}
   .row .go{font-size:.9rem;font-weight:800;color:var(--blue);display:block;margin-top:.6rem}
   .count{font-size:.85rem;color:var(--muted);margin:.2rem 0 .7rem}
@@ -73,7 +86,7 @@
   .steps li{position:relative;padding-left:2.2rem;font-size:1.05rem;line-height:1.5;counter-increment:s}
   .steps li:before{
     content:counter(s);position:absolute;left:0;top:.05em;width:1.6rem;height:1.6rem;border-radius:50%;
-    background:var(--ink);color:#fff;font-size:.85rem;font-weight:800;display:grid;place-items:center;
+    background:linear-gradient(140deg,#7B3F9D,#C2578A);color:#fff;font-size:.85rem;font-weight:800;display:grid;place-items:center;
   }
   .tip{background:var(--green-bg);color:#0D4A28}
   .tip h2{color:var(--green)}
@@ -94,12 +107,12 @@
   .opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red);font-weight:800}
   .why{background:var(--paper-2);border-radius:.9rem;padding:1rem;font-size:1rem;line-height:1.6;margin:.4rem 0 .8rem}
   .why b{display:block;margin-bottom:.3rem}
-  .start{width:100%;padding:1.2rem;border-radius:1rem;background:var(--ink);color:#fff;font-size:1.15rem;font-weight:800}
+  .start{width:100%;padding:1.2rem;border-radius:1.1rem;background:linear-gradient(120deg,#4B2358,#7B3F9D);color:#fff;font-size:1.15rem;font-weight:800;box-shadow:0 8px 20px rgba(75,35,88,.22)}
   .score{font-size:2.4rem;font-weight:800;color:var(--blue);text-align:center;margin:.6rem 0}
 
   nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:2px solid var(--line);display:flex;padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom))}
   nav.tabbar button{flex:1;padding:.75rem .4rem;border-radius:.8rem;font-size:.95rem;font-weight:800;color:var(--muted)}
-  nav.tabbar button.on{background:var(--ink);color:#fff}
+  nav.tabbar button.on{background:linear-gradient(120deg,#4B2358,#7B3F9D);color:#fff}
   .note{font-size:.85rem;color:var(--muted);margin-top:1rem;line-height:1.6}
 </style>
 </head>
@@ -181,6 +194,21 @@ $("bigger").onclick = () => { scale = Math.min(scale + 0.12, 1.6); applyScale();
 $("smaller").onclick = () => { scale = Math.max(scale - 0.12, 0.85); applyScale(); };
 applyScale();
 
+const GROUP_STYLE = {
+  "Getting started":       ["#7B3F9D", "#F3E9F9", "#5B2C7A"],
+  "Keyboard and typing":   ["#2C6E9B", "#E7F1F7", "#1F5C7A"],
+  "Files and documents":   ["#B87A22", "#FBF0DC", "#7A5210"],
+  "Internet and safety":   ["#A33A4A", "#FCEAEA", "#8A2B3B"],
+  "Phone and social media":["#17694A", "#E7F6EE", "#0E4A33"],
+  "Selling and marketing": ["#C2578A", "#FDE9F1", "#8A2B5E"],
+  "Content and design":    ["#6A3FA0", "#F1E9FA", "#4B2377"],
+  "Money and records":     ["#1F6F63", "#E4F4F0", "#155448"],
+  "Work and freelancing":  ["#3A3A8C", "#EDEFFB", "#2A2A6B"],
+  "Google tools":          ["#2C6E9B", "#E9F2FB", "#1F4C7A"],
+  "Digital tools":         ["#8A6A1F", "#F7F1E1", "#5F4A14"]
+};
+const styleFor = g => GROUP_STYLE[g] || ["#7B3F9D", "#F3E9F9", "#5B2C7A"];
+
 GROUPS.forEach(g => {
   const o = document.createElement("option"); o.value = g; o.textContent = g; $("group").appendChild(o);
 });
@@ -197,9 +225,11 @@ function renderList(){
   if (!list.length){ box.innerHTML = '<p class="empty">Nothing matches. Try "mouse", "saving" or "email".</p>'; return; }
   list.forEach((l, i) => {
     const b = document.createElement("button");
+    const st = styleFor(l.group);
     b.className = "row";
+    b.style.setProperty("--g", st[0]);
     b.innerHTML = `<span class="n">${l.title}</span>
-      <span class="g">${l.group}</span>
+      <span class="g" style="color:${st[2]}">${l.group}</span>
       <span class="t">${l.what}</span>
       <span class="go">Open the lesson</span>`;
     b.onclick = () => openLesson(i);
@@ -212,12 +242,13 @@ $("group").onchange = e => { group = e.target.value; renderList(); };
 function openLesson(i){
   current = i;
   const l = list[i];
+  const st = styleFor(l.group);
   $("detail").innerHTML = `
     <p class="big-title">${l.title}</p>
-    <p class="big-group">${l.group}</p>
+    <p class="big-group" style="color:${st[2]}">${l.group}</p>
 
-    <div class="block what">
-      <h2>Why it matters</h2>
+    <div class="block what" style="background:${st[1]};color:${st[2]}">
+      <h2 style="color:${st[2]}">Why it matters</h2>
       <p>${l.what}</p>
     </div>
 
