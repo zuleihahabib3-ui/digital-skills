@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Digital Skills</title>
+<meta name="theme-color" content="#0B1F33">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Computer Skills">
+<style>
+  :root{
+    --ink:#0B1F33; --ink-2:#1B3A57; --paper:#FFFFFF; --paper-2:#F2F5F8;
+    --line:#D8E0E8; --muted:#4A5B6D;
+    --blue:#0F5C8C; --blue-bg:#E7F1F8;
+    --gold:#8A6A1F; --gold-bg:#FBF3DC;
+    --red:#A32A18; --red-bg:#FDEBE7;
+    --green:#146B3A; --green-bg:#E7F6EC;
+    --scale:1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{font-size:calc(20px * var(--scale))}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(5.6rem + env(safe-area-inset-bottom));
+  }
+  button{font-family:inherit;font-size:1rem;cursor:pointer;border:none;background:none;color:inherit}
+
+  header{
+    position:sticky;top:0;z-index:30;background:var(--paper);
+    border-bottom:2px solid var(--line);padding:.7rem .9rem;display:flex;align-items:center;gap:.6rem;
+  }
+  .brand{font-size:1.05rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .brand span{display:block;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
+  .sizer{margin-left:auto;display:flex;gap:.4rem}
+  .sizer button{width:2.6rem;height:2.6rem;border-radius:.7rem;border:2px solid var(--line);font-weight:800;background:var(--paper-2)}
+  .sizer button:active{background:var(--line)}
+
+  .screen{display:none;padding:.9rem}
+  .screen.on{display:block}
+  h1{font-size:1.5rem;line-height:1.2;letter-spacing:-.02em;margin:.2rem 0 .5rem}
+  .sub{font-size:.95rem;color:var(--muted);margin-bottom:.9rem}
+
+  input[type=search],select{
+    width:100%;font-size:1.05rem;padding:1rem;border-radius:.9rem;border:2px solid var(--line);
+    background:var(--paper-2);color:var(--ink);outline:none;margin-bottom:.8rem;font-weight:600;
+  }
+  input[type=search]:focus,select:focus{border-color:var(--blue);background:var(--paper)}
+
+  .row{width:100%;text-align:left;display:block;background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:1rem;margin-bottom:.7rem}
+  .row:active{background:var(--paper-2)}
+  .row .n{font-size:1.15rem;font-weight:800;display:block;line-height:1.25}
+  .row .g{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);display:block;margin-top:.3rem}
+  .row .t{font-size:.95rem;color:var(--ink-2);display:block;margin-top:.45rem;line-height:1.45}
+  .row .go{font-size:.9rem;font-weight:800;color:var(--blue);display:block;margin-top:.6rem}
+  .count{font-size:.85rem;color:var(--muted);margin:.2rem 0 .7rem}
+  .empty{font-size:1.05rem;color:var(--muted);padding:1rem 0}
+
+  .back{display:inline-flex;gap:.4rem;font-size:1rem;font-weight:800;color:var(--blue);padding:.5rem 0;margin-bottom:.4rem}
+  .big-title{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em}
+  .big-group{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:.5rem 0 1rem}
+  .block{border-radius:1rem;padding:1rem;margin-bottom:.8rem}
+  .block h2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.55rem}
+  .block p{font-size:1.05rem;line-height:1.6}
+  .what{background:var(--blue-bg);color:#0A3E60}
+  .what h2{color:var(--blue)}
+  .steps{background:var(--paper-2);color:var(--ink)}
+  .steps h2{color:var(--muted)}
+  .steps ol{list-style:none;counter-reset:s;display:grid;gap:.7rem}
+  .steps li{position:relative;padding-left:2.2rem;font-size:1.05rem;line-height:1.5;counter-increment:s}
+  .steps li:before{
+    content:counter(s);position:absolute;left:0;top:.05em;width:1.6rem;height:1.6rem;border-radius:50%;
+    background:var(--ink);color:#fff;font-size:.85rem;font-weight:800;display:grid;place-items:center;
+  }
+  .tip{background:var(--green-bg);color:#0D4A28}
+  .tip h2{color:var(--green)}
+  .warn{background:var(--red-bg);color:#6B1A0D}
+  .warn h2{color:var(--red)}
+  .navrow{display:flex;gap:.6rem;margin-top:.4rem}
+  .navrow button{flex:1;padding:1.05rem .6rem;border-radius:.9rem;font-weight:800;background:var(--ink);color:#fff;border:2px solid var(--ink)}
+  .navrow button.ghost{background:var(--paper);color:var(--ink)}
+  .navrow button:disabled{opacity:.35}
+
+  .qbar{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:.5rem}
+  .progress{height:.55rem;background:var(--paper-2);border-radius:99px;overflow:hidden;margin-bottom:1rem;border:1px solid var(--line)}
+  .progress i{display:block;height:100%;width:0;background:var(--blue)}
+  .qtext{font-size:1.3rem;font-weight:750;line-height:1.35;margin-bottom:1rem}
+  .opt{width:100%;text-align:left;font-size:1.05rem;padding:1.05rem;border-radius:.9rem;border:2px solid var(--line);background:var(--paper);margin-bottom:.6rem;line-height:1.45}
+  .opt:disabled{opacity:1}
+  .opt.right{background:var(--green-bg);border-color:var(--green);color:var(--green);font-weight:800}
+  .opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red);font-weight:800}
+  .why{background:var(--paper-2);border-radius:.9rem;padding:1rem;font-size:1rem;line-height:1.6;margin:.4rem 0 .8rem}
+  .why b{display:block;margin-bottom:.3rem}
+  .start{width:100%;padding:1.2rem;border-radius:1rem;background:var(--ink);color:#fff;font-size:1.15rem;font-weight:800}
+  .score{font-size:2.4rem;font-weight:800;color:var(--blue);text-align:center;margin:.6rem 0}
+
+  nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:2px solid var(--line);display:flex;padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom))}
+  nav.tabbar button{flex:1;padding:.75rem .4rem;border-radius:.8rem;font-size:.95rem;font-weight:800;color:var(--muted)}
+  nav.tabbar button.on{background:var(--ink);color:#fff}
+  .note{font-size:.85rem;color:var(--muted);margin-top:1rem;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Digital Skills<span>Everything, plainly</span></div>
+  <div class="sizer">
+    <button id="smaller" aria-label="Smaller text">A-</button>
+    <button id="bigger" aria-label="Bigger text">A+</button>
+  </div>
+</header>
+
+<section class="screen on" id="s-list">
+  <h1>What do you want to learn?</h1>
+  <p class="sub">Forty short lessons across 11 groups: computer basics, phone, social media, selling, content, money, work and Google tools. Tap one and follow the steps.</p>
+  <input id="q" type="search" placeholder="Search: TikTok, CV, spreadsheet, mobile money" autocomplete="off">
+  <select id="group"><option value="All">All groups</option></select>
+  <p class="count" id="count"></p>
+  <div id="rows"></div>
+</section>
+
+<section class="screen" id="s-detail">
+  <button class="back" id="back">&larr; Back to lessons</button>
+  <div id="detail"></div>
+  <div class="navrow">
+    <button class="ghost" id="prev">Previous</button>
+    <button id="next">Next lesson</button>
+  </div>
+  <p class="note">Do it on a real computer as you read. Reading alone does not teach your hands.</p>
+</section>
+
+<section class="screen" id="s-quiz">
+  <h1>Test yourself</h1>
+  <div id="quiz-start">
+    <p class="sub">Ten questions from the lessons. You get the reason after each answer.</p>
+    <button class="start" id="start">Start the quiz</button>
+  </div>
+  <div id="quiz-body" hidden>
+    <div class="qbar"><span id="qnum"></span><span id="qscore"></span></div>
+    <div class="progress"><i id="qbar"></i></div>
+    <p class="qtext" id="qtext"></p>
+    <div id="opts"></div>
+    <div class="why" id="why" hidden></div>
+    <button class="start" id="qnext" hidden>Next</button>
+  </div>
+  <div id="quiz-end" hidden>
+    <p class="score" id="endscore"></p>
+    <p class="sub" id="endnote"></p>
+    <button class="start" id="again">Try again</button>
+  </div>
+</section>
+
+<nav class="tabbar">
+  <button class="on" data-go="list">Lessons</button>
+  <button data-go="quiz">Quiz</button>
+</nav>
+
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let list = LESSONS.slice(), current = 0, query = "", group = "All";
+
+function show(name){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
+  $("s-" + name).classList.add("on");
+  document.querySelectorAll(".tabbar button").forEach(b => b.classList.toggle("on", b.dataset.go === name));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".tabbar button").forEach(b => {
+  b.onclick = () => show(b.dataset.go);
+});
+
+/* text size */
+const KEY = "computer-skills.scale";
+let scale = Number(localStorage.getItem(KEY) || 1);
+function applyScale(){ document.documentElement.style.setProperty("--scale", scale); localStorage.setItem(KEY, String(scale)); }
+$("bigger").onclick = () => { scale = Math.min(scale + 0.12, 1.6); applyScale(); };
+$("smaller").onclick = () => { scale = Math.max(scale - 0.12, 0.85); applyScale(); };
+applyScale();
+
+GROUPS.forEach(g => {
+  const o = document.createElement("option"); o.value = g; o.textContent = g; $("group").appendChild(o);
+});
+
+function renderList(){
+  const q = query.trim().toLowerCase();
+  list = LESSONS.filter(l => {
+    if (group !== "All" && l.group !== group) return false;
+    if (!q) return true;
+    return [l.title, l.group, l.what, ...l.steps].join(" ").toLowerCase().includes(q);
+  });
+  $("count").textContent = list.length + (list.length === 1 ? " lesson" : " lessons");
+  const box = $("rows"); box.innerHTML = "";
+  if (!list.length){ box.innerHTML = '<p class="empty">Nothing matches. Try "mouse", "saving" or "email".</p>'; return; }
+  list.forEach((l, i) => {
+    const b = document.createElement("button");
+    b.className = "row";
+    b.innerHTML = `<span class="n">${l.title}</span>
+      <span class="g">${l.group}</span>
+      <span class="t">${l.what}</span>
+      <span class="go">Open the lesson</span>`;
+    b.onclick = () => openLesson(i);
+    box.appendChild(b);
+  });
+}
+$("q").oninput = e => { query = e.target.value; renderList(); };
+$("group").onchange = e => { group = e.target.value; renderList(); };
+
+function openLesson(i){
+  current = i;
+  const l = list[i];
+  $("detail").innerHTML = `
+    <p class="big-title">${l.title}</p>
+    <p class="big-group">${l.group}</p>
+
+    <div class="block what">
+      <h2>Why it matters</h2>
+      <p>${l.what}</p>
+    </div>
+
+    <div class="block steps">
+      <h2>Do this</h2>
+      <ol>${l.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+    </div>
+
+    ${l.tip ? `<div class="block tip"><h2>Tip</h2><p>${l.tip}</p></div>` : ""}
+    ${l.warn ? `<div class="block warn"><h2>Careful</h2><p>${l.warn}</p></div>` : ""}`;
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === list.length - 1;
+  show("detail");
+}
+$("back").onclick = () => show("list");
+$("prev").onclick = () => { if (current > 0) openLesson(current - 1); };
+$("next").onclick = () => { if (current < list.length - 1) openLesson(current + 1); };
+
+/* quiz */
+let quiz = { items: [], i: 0, score: 0 };
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x,y) => x[0]-y[0]).map(v => v[1]);
+
+$("start").onclick = startQuiz;
+$("again").onclick = startQuiz;
+
+function startQuiz(){
+  quiz = { items: shuffle(LESSONS).slice(0,10).map(l => ({ ...l.quiz, title: l.title })), i: 0, score: 0 };
+  $("quiz-start").hidden = true; $("quiz-end").hidden = true; $("quiz-body").hidden = false;
+  renderQ();
+}
+function renderQ(){
+  const it = quiz.items[quiz.i];
+  $("qnum").textContent = `Question ${quiz.i+1} of ${quiz.items.length}`;
+  $("qscore").textContent = `Score ${quiz.score}`;
+  $("qbar").style.width = (quiz.i / quiz.items.length * 100) + "%";
+  $("qtext").textContent = it.q;
+  $("why").hidden = true; $("qnext").hidden = true;
+  const box = $("opts"); box.innerHTML = "";
+  it.options.forEach(o => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = o;
+    b.onclick = () => answer(b, it);
+    box.appendChild(b);
+  });
+}
+function answer(btn, it){
+  [...$("opts").children].forEach(b => {
+    b.disabled = true;
+    if (b.textContent === it.answer) b.classList.add("right");
+  });
+  const ok = btn.textContent === it.answer;
+  if (!ok) btn.classList.add("wrong"); else quiz.score++;
+  $("qscore").textContent = `Score ${quiz.score}`;
+  $("why").hidden = false;
+  $("why").innerHTML = `<b>${ok ? "Correct" : "Not quite"}</b>The answer is ${it.answer}. That comes from the lesson "${it.title}".`;
+  $("qnext").hidden = false;
+  $("qnext").textContent = quiz.i === quiz.items.length - 1 ? "See my score" : "Next";
+  $("qnext").onclick = () => {
+    quiz.i++;
+    if (quiz.i >= quiz.items.length){
+      $("quiz-body").hidden = true; $("quiz-end").hidden = false;
+      $("endscore").textContent = `${quiz.score} / ${quiz.items.length}`;
+      const pct = quiz.score / quiz.items.length;
+      $("endnote").textContent = pct >= .8 ? "Strong. Go and do the steps on a real computer now."
+        : pct >= .5 ? "Getting there. Open the lessons you missed, then try again."
+        : "Read three lessons, practise on a computer, then come back. Ten minutes a day.";
+    } else renderQ();
+  };
+}
+
+if ("serviceWorker" in navigator){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
+renderList();
+</script>
+</body>
+</html>
